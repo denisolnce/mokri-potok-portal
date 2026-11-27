@@ -182,3 +182,28 @@
 - Then rolled to `sha-07b0dff…` (2026-11-03): that fix, and the calendar a
   house subscribes to from its own Google or Apple calendar. Its migration
   `031` only creates a table (`calendar_feeds`), so nothing was rehearsed.
+
+### 12. The Market's wishlist, rolled, parked, its one ask deleted — 2026-11-15 to 2026-11-27
+- Porta Pagi `53ad7da` brought the wishlist tab; its migration `032` creates
+  `buys` and a trigger on `houses` (deleting a house deletes its open asks).
+  Rehearsed on a copy of the 2026-11-15 backup with the Mac's `sqlite3`: the
+  migration applied, the trigger deleted an open ask with its house and kept a
+  bought one, `integrity_check` ok. Rolled by `ecfbe8b`, `migrated
+  032_buys.sql` seen in the log.
+- Porta Pagi `5fea6c0` cut the tab to one field and no history; its migration
+  `033` writes a typed price limit into the ask's words, then drops
+  `buys.max_price`. Rehearsed the same way with three asks (words and a price,
+  a bare link and a price, no price): the limits joined the words, the column
+  went, the trigger stayed. Rolled by `4dad58a`, `migrated
+  033_buys_no_price.sql` seen in the log.
+- Porta Pagi `6698f61` parked the wishlist (off for every village, no steward
+  switch); rolled by `44ce9c3`, no migration.
+- The 2026-11-27 backup held one ask, open, a bare link, written 2026-11-15.
+  Parked, its house could neither see nor delete it, and the owner said
+  delete it. Done by hand on the VM host, with its own `python3` (the host has
+  no `sqlite3` and the container no shell), against the live database while
+  the portal ran — SQLite's WAL locks serve two processes on one host:
+  `DELETE FROM buys WHERE id=1 AND bought_at IS NULL` answered one row, the
+  table then empty; the files kept their owner `65532`, the container stayed
+  healthy. Last night's backup still holds the ask, should the owner want it
+  back.
