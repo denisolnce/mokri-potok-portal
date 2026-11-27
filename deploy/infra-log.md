@@ -205,5 +205,8 @@
   the portal ran — SQLite's WAL locks serve two processes on one host:
   `DELETE FROM buys WHERE id=1 AND bought_at IS NULL` answered one row, the
   table then empty; the files kept their owner `65532`, the container stayed
-  healthy. Last night's backup still holds the ask, should the owner want it
-  back.
+  healthy. The ask can still come back from the VM's
+  `backups/potok-2026-11-27.db` (taken at 03:00 UTC, before the delete) until
+  the 03:00 UTC backup of 2026-12-11 rotates it out — the portal keeps the
+  newest 14 — and from the copy `task vm:backup` left in this repo's
+  gitignored `backups/` on the owner's Mac for as long as that file is kept.
