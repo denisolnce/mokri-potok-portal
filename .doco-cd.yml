@@ -11,6 +11,6 @@ name: mokri-potok
 working_dir: deploy/app
 environment:
   PUSH_SUBJECT: https://vas.mokri-potok.si/
-  BE_TAG: sha-da229a492570de0f30a96a5747e5cc124b77c882
+  BE_TAG: sha-75b69a7f1f5c243e2dac7a20439c1af7ba2bc74f
 reconciliation:
   events: [unhealthy]
